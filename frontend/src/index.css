@@ -782,3 +782,77 @@ html.theme-anim * {
     animation: none !important;
   }
 }
+
+/* ---- phones: each test case row becomes a card ---- */
+@media (max-width: 640px) {
+  .tbl-card table,
+  .tbl-card tbody {
+    display: block;
+  }
+  .tbl-card thead {
+    display: none;
+  }
+  .tbl-card tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tbl-card tbody tr:last-child {
+    border-bottom: none;
+  }
+  .tbl-card tbody tr.sel {
+    background: var(--accent-soft);
+  }
+  .tbl-card tbody td,
+  .tbl-card tbody tr:hover td,
+  .tbl-card tbody tr.sel td {
+    padding: 0;
+    border: none;
+    background: none;
+  }
+  .tbl-card tbody td:nth-child(1) {
+    grid-column: 1 / 3;
+    overflow-wrap: anywhere;
+  }
+  .tbl-card tbody td:nth-child(2) {
+    justify-self: end;
+  }
+  .tbl-card tbody td.num {
+    text-align: left;
+  }
+  .tbl-card tbody td.num::before {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .tbl-card tbody td:nth-child(3)::before {
+    content: "Latency";
+  }
+  .tbl-card tbody td:nth-child(4)::before {
+    content: "Credits";
+  }
+  .tbl-card tbody td:nth-child(6)::before {
+    content: "Pass rate";
+  }
+  .tbl-card tbody td:nth-child(3) {
+    order: 1;
+  }
+  .tbl-card tbody td:nth-child(4) {
+    order: 2;
+  }
+  .tbl-card tbody td:nth-child(6) {
+    order: 3;
+  }
+  .tbl-card tbody td:nth-child(5) {
+    order: 4;
+    grid-column: 1 / 3;
+  }
+  .tbl-card tbody td:nth-child(7) {
+    order: 5;
+    justify-self: end;
+  }
+}
